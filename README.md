@@ -1,4 +1,6 @@
+
 <img width="1678" height="1049" alt="scree" src="https://github.com/user-attachments/assets/a5a40bae-d41e-45ee-bf53-a2bde963a383" />
+
 # TrakClient
 This is a Minecraft client designed for trapping, it includes trapping tutorials and account auth, as well as cracked support.
 ## Info
@@ -10,8 +12,11 @@ You need to run devserverenv.bat, this starts the web server which handles login
 The accounts inside of passworddb.json are encrypted with blowfish encrypt. If you want to look at how it works, you can see inside of accountstest.py. The key is always the password. And the iv is flaxclientinvslliosncuabjdhck. Always. You can view the CyberChef recipe here Blowfish_Decrypt({'option':'Hex','string':'developerpassword'},{'option':'Hex','string':'flaxclientinvslliosncuabjdhck'},'CBC','Hex','Raw'). 
 ## I want you feedback
 If you have any suggestions, things you like or dislike about the client or anything like that make a issue on this repo and I can add it.
+
 <img width="1125" height="754" alt="Screenshot 2026-12-24 115314" src="https://github.com/user-attachments/assets/df7155d1-2a07-4786-9e4b-a643a97dc7e0" />
+
 ## Performance
+
 <img width="1322" height="285" alt="Screenshot 2026-12-24 115419" src="https://github.com/user-attachments/assets/becb02d7-e77a-4938-b09f-6a1ea2ef0ee7" />
 
 
