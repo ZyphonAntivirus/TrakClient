@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "trakclient",
+	"version": "${version}",
+	"name": "TrakClient",
+	"description": "Includes the default resources for TrakClient.",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/trakclient/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.trakclient.TrakClient"
+		],
+		"client": [
+			"com.trakclient.client.TrakClientClient"
+		]
+	},
+	"mixins": [
+		"trakclient.mixins.json",
+		{
+			"config": "trakclient.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

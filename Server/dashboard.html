@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Server Dashboard</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      background: #111827;
+      color: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 48px 20px;
+    }
+
+    main {
+      width: min(760px, 100%);
+      margin: 0 auto;
+    }
+
+    header, .panel {
+      padding: 24px;
+      border: 1px solid #374151;
+      border-radius: 14px;
+      background: #1f2937;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    h1, h2, p { margin: 0; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.1rem; margin-bottom: 16px; }
+    .subtitle, #status { color: #9ca3af; }
+    .subtitle { margin-top: 6px; }
+
+    button {
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #34d399;
+      color: #052e25;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { background: #6ee7b7; }
+    button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+    #prices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .price-card {
+      padding: 16px;
+      border-radius: 10px;
+      background: #111827;
+    }
+
+    .price-name { color: #9ca3af; overflow-wrap: anywhere; }
+    .price-value { margin-top: 8px; font-size: 1.4rem; font-weight: 700; }
+    #status { margin-top: 16px; min-height: 1.5em; }
+
+    @media (max-width: 480px) {
+      body { padding: 24px 14px; }
+      header { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Server Dashboard</h1>
+        <p class="subtitle">Live data from the server</p>
+      </div>
+      <button id="refresh" type="button">Refresh prices</button>
+    </header>
+
+    <section class="panel" aria-labelledby="prices-heading">
+      <h2 id="prices-heading">Prices</h2>
+      <div id="prices" aria-live="polite"></div>
+      <p id="status" role="status">Loading prices…</p>
+    </section>
+  </main>
+
+  <script>
+    const pricesContainer = document.querySelector("#prices");
+    const status = document.querySelector("#status");
+
+    async function loadPrices() {
+      status.textContent = "Loading prices…";
+      try {
+        const response = await fetch("/Prices.json", { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`Request failed (${response.status})`);
+        }
+
+        const prices = await response.json();
+        if (!prices || Array.isArray(prices) || typeof prices !== "object") {
+          throw new Error("Prices.json must contain a JSON object");
+        }
+
+        const cards = Object.entries(prices).map(([name, value]) => {
+          const card = document.createElement("article");
+          card.className = "price-card";
+
+          const label = document.createElement("p");
+          label.className = "price-name";
+          label.textContent = name;
+
+          const price = document.createElement("p");
+          price.className = "price-value";
+          price.textContent = String(value);
+
+          card.append(label, price);
+          return card;
+        });
+
+        pricesContainer.replaceChildren(...cards);
+        status.textContent = `Updated ${new Date().toLocaleTimeString()}`;
+      } catch (error) {
+        status.textContent = `Could not load prices: ${error.message}`;
+      }
+    }
+
+    document.querySelector("#refresh").addEventListener("click", loadPrices);
+    loadPrices();
+  </script>
+</body>
+</html>
